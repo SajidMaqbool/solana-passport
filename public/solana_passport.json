@@ -1,0 +1,64 @@
+{
+  "address": "AqhjherKgRbz4NpjVx7XrKTzvuJsYVDG9ZmTffGTy7LH",
+  "metadata": {
+    "name": "solana_passport",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "create_passport",
+      "discriminator": [107, 136, 98, 163, 167, 217, 174, 84],
+      "accounts": [
+        {
+          "name": "passport",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              { "kind": "const", "value": [112, 97, 115, 115, 112, 111, 114, 116] },
+              { "kind": "account", "path": "user" }
+            ]
+          }
+        },
+        { "name": "user", "writable": true, "signer": true },
+        { "name": "system_program", "address": "11111111111111111111111111111111" }
+      ],
+      "args": []
+    },
+    {
+      "name": "verify_passport",
+      "discriminator": [206, 202, 41, 95, 174, 165, 38, 208],
+      "accounts": [
+        {
+          "name": "passport",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              { "kind": "const", "value": [112, 97, 115, 115, 112, 111, 114, 116] },
+              { "kind": "account", "path": "user" }
+            ]
+          }
+        },
+        { "name": "user", "writable": true, "signer": true }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    { "name": "Passport", "discriminator": [18, 61, 245, 239, 6, 15, 18, 34] }
+  ],
+  "types": [
+    {
+      "name": "Passport",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "owner", "type": "pubkey" },
+          { "name": "is_verified", "type": "bool" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    }
+  ]
+}
